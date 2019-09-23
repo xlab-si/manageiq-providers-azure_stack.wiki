@@ -62,9 +62,14 @@ bundle exec rspec spec/models/manageiq/providers/azure_stack/cloud_manager/vcr_s
 ```ruby
 azure_network.public_ipaddresses.list_all
 ```
-([public_ipaddresses.list_all Documentation](https://github.com/Azure/azure-sdk-for-ruby/blob/master/management/azure_mgmt_network/lib/2017-10-01/generated/azure_mgmt_network/public_ipaddresses.rb#L251-L262))
+([`.list_all` Documentation](https://github.com/Azure/azure-sdk-for-ruby/blob/master/management/azure_mgmt_network/lib/2017-10-01/generated/azure_mgmt_network/public_ipaddresses.rb#L251-L262))
 
 This function returns a list of `PublicIPAddress` instances that hold the data from the Azure Stack.
 
-([PublicIPAddress Documentation](https://github.com/Azure/azure-sdk-for-ruby/blob/master/management/azure_mgmt_network/lib/2017-10-01/generated/azure_mgmt_network/models/public_ipaddress.rb#L11-L55))
+([`PublicIPAddress` Documentation](https://github.com/Azure/azure-sdk-for-ruby/blob/master/management/azure_mgmt_network/lib/2017-10-01/generated/azure_mgmt_network/models/public_ipaddress.rb#L11-L55))
 
+- Then you need to understand how inventory process works in CloudForms. There are three components to inventorying ([link](https://github.com/ManageIQ/manageiq-providers-azure_stack/tree/master/app/models/manageiq/providers/azure_stack/inventory)):
+
+    * **Collector**. Accesses the Azure Stack REST API and returns a list of remote entities (like `[PublicIPAddress]`)
+    * **Parser**. Extracts data from remote entites (obtained by the Collector) and stores them to the ManageIQ's database (using the Persister)
+    * **Persister**. Stores data (provided by the Parser) into the ManageIQ's database
