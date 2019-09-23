@@ -9,8 +9,10 @@ XLAB Steampunk is a Go-To Partner for Integrations Red Hat CloudForms. In essenc
 - "Execute Ansible Playbook after VM has been started",
 - "Collect inventory of all VMs over all providers and display it on the UI".
 
-CloudForms bases on its opensource counterpart project, ManageIQ, which is publicly accessible on GitHub: https://github.com/manageiq/manageiq. All the development done for ManageIQ is included in CloudForms. To make story short: XLAB Steampunk is an active contributor to ManageIQ.
+CloudForms bases on its opensource counterpart project, ManageIQ, which is publicly accessible on GitHub: https://github.com/manageiq/manageiq. All the development done for ManageIQ is included in CloudForms which means that if you wanted to modify anything in CloudForms, you would actually need to contribute to ManageIQ (in a form of a Pull-Request) and wait for next CloudForms version to get released.
 
-ManageIQ 
+As you may have already guessed: XLAB Steampunk is an active contributor to ManageIQ. Most of the time we develop plugins for those hybrid cloud providers, currently we work on [Microsoft Azure Stack](https://github.com/manageiq/manageiq-providers-azure_stack) and [DMTF Redfish](https://github.com/manageiq/manageiq-providers-redfish) providers. We upstream our development by means of Pull-Requests which RedHat guys review and merge. Once merged, they are set to be included within the next release of CloudForms.
+
+# The ManageIQ source code
 
 # The exercise
