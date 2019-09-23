@@ -38,8 +38,22 @@ Repositories named `manageiq-providers-*` are so called "provider" repositories 
 
 ***
 
-_Your exercise is to enhance Azure Stack's inventory scripts so that the inventorying process will now, among other entities that are already fetched, also fetch and store public IP addresses (aka. floating IP addresses)._
+_Your exercise is to enhance Azure Stack provider. Specifically, we kindly ask you to enhance inventory scripts so that the inventorying process will now, among other entities that are already fetched, also fetch and store public IP addresses (aka. floating IP addresses) for the Azure Stack provider._
 
 ***
 
-We expect your solution in a form of a GitHub Pull-Request against XLAB Steampunk's fork of the ManageIQ: https://github.com/xlab-si/manageiq-providers-azure_stack/tree/new-employee. We have already prepared unit tests for you, all you have to do is to implement the actual functionality.
+We expect your solution in a form of a GitHub Pull-Request against XLAB Steampunk's fork of the ManageIQ: https://github.com/xlab-si/manageiq-providers-azure_stack/tree/new-employee. We have already prepared unit tests for you, all you have to do is to implement the actual functionality so that all the tests will turn green.
+
+## Some guidelines
+- Follow http://manageiq.org/docs/guides/developer_setup to setup your environment.
+- Also git clone the manageiq-providers-azure_stack and hook it to the core repository as described in http://manageiq.org/docs/guides/developer_setup/plugins
+- When you have everything set up, run the inventory test using rspec. Expect it all green on `master` branch:
+
+```bash
+cd /your/path/to/manageiq-providers-azure_stack
+git checkout master
+bundle exec rspec spec/models/manageiq/providers/azure_stack/cloud_manager/vcr_specs/refresher_spec.rb
+```
+
+- Then checkout branc `new-employee` and run the tests again. They should fail because tests expect FloatingIp being inventoried but they aren't yet. It's your exercise to make it green, have fun :)
+- You probably don't have access to the AzureStack. Don't worry, you don't need it. The unit tests that we have prepared for you contain VCR cassettes that will intercept all your HTTP traffic and return pre-recorded responses.
