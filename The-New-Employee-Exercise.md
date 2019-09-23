@@ -55,5 +55,14 @@ git checkout master
 bundle exec rspec spec/models/manageiq/providers/azure_stack/cloud_manager/vcr_specs/refresher_spec.rb
 ```
 
-- Then checkout branc `new-employee` and run the tests again. They should fail because tests expect FloatingIp being inventoried but they aren't yet. It's your exercise to make it green, have fun :)
+- Then checkout branch `new-employee` and run the tests again. They should fail because tests expect FloatingIps being inventoried but they aren't yet. It's your exercise to enhance the plugin to make it green, have fun :)
 - You probably don't have access to the AzureStack. Don't worry, you don't need it. The unit tests that we have prepared for you contain VCR cassettes that will intercept all your HTTP traffic and return pre-recorded responses.
+- It's probably good idea to first figure out how to connect to AzureStack using the azure-sdk-for-ruby gem. Well, since you don't have access to the actual Azure Stack, it's only fair that we help you out:
+
+```ruby
+azure_network.public_ipaddresses.list_all
+```
+([Documentation](https://github.com/Azure/azure-sdk-for-ruby/blob/master/management/azure_mgmt_network/lib/2017-10-01/generated/azure_mgmt_network/public_ipaddresses.rb#L251-L262))
+
+This function returns a list of `PublicIPAddress` instances. You can examine available attributes fields [here](https://github.com/Azure/azure-sdk-for-ruby/blob/master/management/azure_mgmt_network/lib/2017-10-01/generated/azure_mgmt_network/models/public_ipaddress.rb#L11-L55).
+
