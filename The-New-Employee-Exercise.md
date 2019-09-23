@@ -62,7 +62,9 @@ bundle exec rspec spec/models/manageiq/providers/azure_stack/cloud_manager/vcr_s
 ```ruby
 azure_network.public_ipaddresses.list_all
 ```
-([Documentation](https://github.com/Azure/azure-sdk-for-ruby/blob/master/management/azure_mgmt_network/lib/2017-10-01/generated/azure_mgmt_network/public_ipaddresses.rb#L251-L262))
+([public_ipaddresses.list_all Documentation](https://github.com/Azure/azure-sdk-for-ruby/blob/master/management/azure_mgmt_network/lib/2017-10-01/generated/azure_mgmt_network/public_ipaddresses.rb#L251-L262))
 
-This function returns a list of `PublicIPAddress` instances. You can examine available attributes fields [here](https://github.com/Azure/azure-sdk-for-ruby/blob/master/management/azure_mgmt_network/lib/2017-10-01/generated/azure_mgmt_network/models/public_ipaddress.rb#L11-L55).
+This function returns a list of `PublicIPAddress` instances that hold the data from the Azure Stack.
+
+([PublicIPAddress Documentation](https://github.com/Azure/azure-sdk-for-ruby/blob/master/management/azure_mgmt_network/lib/2017-10-01/generated/azure_mgmt_network/models/public_ipaddress.rb#L11-L55))
 
