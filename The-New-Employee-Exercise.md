@@ -24,6 +24,11 @@ ManageIQ is a single Ruby on Rails server with source code having split over [tw
 - [manageiq-providers-redfish](https://github.com/manageiq/manageiq-providers-redfish). The DMTF Redfish provider plugin.
 - ... 
 
-There are 
+Repositories named `manageiq-providers-*` are so called "provider" repositories because each of them covers all the functionality for a specific provider. By provider functionality we usually refer to following list:
+
+- **Authentication**. Each provider implements its own functions to access the actual provider. For example AzureStack uses [azure-sdk-for-ruby](https://github.com/azure/azure-sdk-for-ruby) gem to connect to the Azure Stack management endpoint. [Here](https://github.com/ManageIQ/manageiq-providers-azure_stack/blob/master/app/models/manageiq/providers/azure_stack/manager_mixin.rb#L7-L28) is the function to connect to Azure Stack, to be concrete.
+- **Inventory**. Each provider iterates over entities on the actual provider, e.g. virtual machines on the Azure Stack, and stores them into the Rails database. UI plugin is then able to display those inventoried entities to the user.
+- **Event Timelines**. Each provider is synchronized with management events emitted by the actual provider.
+- **Provisioning**.
 
 # The exercise
