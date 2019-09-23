@@ -35,3 +35,11 @@ Repositories named `manageiq-providers-*` are so called "provider" repositories 
 - **Provisioning**. Each provider contains functions that take care of resource provisioning e.g. to provision a new virtual machine out of template.
 
 # The exercise
+
+***
+
+_Your exercise is to enhance Azure Stack's inventory scripts so that the inventorying process will now, among other entities that are already fetched, also fetch and store public IP addresses (aka. floating IP addresses)._
+
+***
+
+We expect your solution in a form of a GitHub Pull-Request against XLAB Steampunk's fork of the ManageIQ: https://github.com/xlab-si/manageiq-providers-azure_stack/tree/new-employee. We have already prepared unit tests for you, all you have to do is to implement the actual functionality.
