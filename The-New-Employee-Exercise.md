@@ -14,11 +14,16 @@ CloudForms bases on its opensource counterpart project, ManageIQ, which is publi
 As you may have already guessed: XLAB Steampunk is an active contributor to ManageIQ. Most of the time we develop plugins for those hybrid cloud providers, currently we work on [Microsoft Azure Stack](https://github.com/manageiq/manageiq-providers-azure_stack) and [DMTF Redfish](https://github.com/manageiq/manageiq-providers-redfish) providers. We upstream our development by means of Pull-Requests which RedHat guys review and merge. Once merged, they are set to be included within the next release of CloudForms.
 
 # The ManageIQ source code
-ManageIQ is a single Ruby on Rails server with source code having split over [two dozens](https://github.com/ManageIQ) of GitHub repositories:
+ManageIQ is a single Ruby on Rails server with source code having split over [two dozens](https://github.com/ManageIQ) of GitHub repositories, just to list a few:
 
 - [manageiq](https://github.com/manageiq/manageiq) (central repo aka. "core" repo). All other repos are listed as required gems of this core repo
 - [manageiq-ui-classic](https://github.com/manageiq/manageiq-ui-classic). UI of the ManageIQ application resides here. UI is partially developed in Rails, partially Angular, and partially React.js
 - [manageiq-api](https://github.com/manageiq/manageiq-api). REST API of the ManageIQ.
-- [manageiq-providers-openstack](https://github.com/manageiq/manageiq-providers-openstack). OpenStack-related
+- [manageiq-providers-openstack](https://github.com/manageiq/manageiq-providers-openstack). The OpenStack provider plugin.
+- [manageiq-providers-azure_stack](https://github.com/manageiq/manageiq-providers-azure_stack). The Microsoft Azure Stack provider plugin.
+- [manageiq-providers-redfish](https://github.com/manageiq/manageiq-providers-redfish). The DMTF Redfish provider plugin.
+- ... 
+
+There are 
 
 # The exercise
